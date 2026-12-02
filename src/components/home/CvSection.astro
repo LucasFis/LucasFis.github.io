@@ -1,0 +1,56 @@
+---
+import styles from './CvSection.module.css';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const folder = 'Curriculums/1_12_2026';
+
+const curriculums = [
+  {
+    language: 'Español',
+    title: 'Currículum profesional',
+    description: 'Versión en español, orientada a puestos de desarrollo de software.',
+    file: 'Currículum Ingeniero Software V2.pdf',
+    downloadName: 'Lucas_Fiscella_CV_Espanol.pdf',
+  },
+  {
+    language: 'English',
+    title: 'Software Engineer CV',
+    description: 'English version of my curriculum, focused on software engineering roles.',
+    file: 'Lucas_Fiscella_CV_English.pdf',
+    downloadName: 'Lucas_Fiscella_CV_English.pdf',
+  },
+];
+
+const curriculumUrl = (file: string) => `${base}/${folder}/${encodeURIComponent(file)}`;
+---
+<section class="section" id="curriculum">
+  <div class="section-heading">
+    <p class="eyebrow">05 / CURRICULUM</p>
+    <h2>Descargá mi CV</h2>
+    <p class="description">
+      Elegí el idioma que necesites. Ambos archivos están en formato PDF y actualizados a la fecha.
+    </p>
+  </div>
+  <div class={styles.grid}>
+    {curriculums.map((curriculum) => (
+      <article class={styles.card}>
+        <div class={styles.top}>
+          <span class={styles.badge}>PDF</span>
+          <span class={styles.language}>{curriculum.language}</span>
+        </div>
+        <h3 class={styles.title}>{curriculum.title}</h3>
+        <p class={styles.meta}>Actualizado el 01/12/2026</p>
+        <p class={styles.description}>{curriculum.description}</p>
+        <div class={styles.action}>
+          <a
+            class={styles.download}
+            href={curriculumUrl(curriculum.file)}
+            download={curriculum.downloadName}
+          >
+            Descargar CV ↓
+          </a>
+        </div>
+      </article>
+    ))}
+  </div>
+</section>

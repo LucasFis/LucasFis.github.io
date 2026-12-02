@@ -1,0 +1,65 @@
+---
+import styles from './CertificatesSection.module.css';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+
+const certificates = [
+  {
+    title: 'Desarrollador Inicial de Software',
+    issuer: 'UTN FRBA',
+    description: 'Fundamentos de programación, resolución de problemas y construcción de software.',
+    file: 'DesarrolladorInicialDeSoftware.png',
+  },
+  {
+    title: 'Desarrollador Avanzado de Software',
+    issuer: 'UTN FRBA',
+    description: 'Construcción avanzada de software, buenas prácticas y desarrollo profesional.',
+    file: 'DesarrolladorAvanzadoDeSoftware.png',
+  },
+];
+
+const certificateUrl = (file: string) => `${base}/Certificados/${encodeURIComponent(file)}`;
+---
+<section class="section" id="certificados">
+  <div class="section-heading">
+    <p class="eyebrow">03 / CERTIFICACIONES</p>
+    <h2>Certificados</h2>
+    <p class="description">
+      Certificaciones obtenidas durante mi formación, orientadas a la construcción de software.
+    </p>
+  </div>
+  <div class={styles.grid}>
+    {certificates.map((certificate) => (
+      <article class={styles.card}>
+        <a
+          class={styles.media}
+          href={certificateUrl(certificate.file)}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`Ver certificado ${certificate.title}`}
+        >
+          <img
+            class={styles.image}
+            src={certificateUrl(certificate.file)}
+            alt={`Certificado ${certificate.title}`}
+            loading="lazy"
+          />
+          <span class={styles.overlay}>Ver certificado ↗</span>
+        </a>
+        <div class={styles.body}>
+          <span class={styles.issuer}>{certificate.issuer}</span>
+          <h3 class={styles.title}>{certificate.title}</h3>
+          <p class={styles.description}>{certificate.description}</p>
+          <a
+            class={styles.link}
+            href={certificateUrl(certificate.file)}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Ver certificado ↗
+          </a>
+        </div>
+      </article>
+    ))}
+  </div>
+</section>

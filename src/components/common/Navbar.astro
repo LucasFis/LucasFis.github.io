@@ -14,7 +14,9 @@ const homeHref = base || '/';
   <div class={styles.navLinks}>
     <a href={homeHref} class:list={[styles.link, activePage === 'home' && styles.active]}>Inicio</a>
     <a href={`${base}/academico/`} class:list={[styles.link, activePage === 'academic' && styles.active]}>Académico</a>
+    <a href={`${base}/#certificados`} class={styles.link}>Certificados</a>
     <a href={`${base}/#proyectos`} class={styles.link}>Proyectos</a>
+    <a href={`${base}/#curriculum`} class={styles.link}>CV</a>
     <a href={`${base}/#contacto`} class={styles.link}>Contacto</a>
   </div>
 </nav>
